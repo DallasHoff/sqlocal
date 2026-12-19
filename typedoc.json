@@ -7,6 +7,7 @@
 		"./src/drizzle/index.ts",
 		"./src/kysely/index.ts",
 		"./src/react/index.ts",
+		"./src/solid/index.ts",
 		"./src/vite/index.ts",
 		"./src/vue/index.ts"
 	],

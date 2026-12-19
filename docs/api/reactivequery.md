@@ -159,6 +159,40 @@ export class MyComponent {
 }
 ```
 
+### Solid
+
+Import the Solid version of `useReactiveQuery` from `sqlocal/solid`. It requires Solid 2 or higher.
+
+This version of `useReactiveQuery` returns `data`, `error`, and `status` as read-only Solid accessors.
+
+```js
+import { SQLocal } from 'sqlocal';
+import { useReactiveQuery } from 'sqlocal/solid';
+
+const db = new SQLocal({
+	databasePath: 'database.sqlite3',
+	reactive: true,
+});
+
+export function MyComponent() {
+	const groceries = useReactiveQuery(db, (sql) => sql`SELECT * FROM groceries`);
+}
+```
+
+Any signals read inside of the query function are tracked, so the hook will automatically resubscribe when they change. The `SQLocal` instance can also be passed as an accessor.
+
+```js
+import { createSignal } from 'solid-js';
+
+export function MyComponent() {
+	const [search, setSearch] = createSignal('');
+	const groceries = useReactiveQuery(
+		db,
+		(sql) => sql`SELECT * FROM groceries WHERE name LIKE ${search() + '%'}`
+	);
+}
+```
+
 ### Nano Stores
 
 Nano Stores provides an integration with SQLocal through the [`@nanostores/sql`](https://www.npmjs.com/package/@nanostores/sql) package. It uses `reactiveQuery` to create a store that can be used with Nano Store's other state management tools.
