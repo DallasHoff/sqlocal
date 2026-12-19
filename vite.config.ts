@@ -1,9 +1,10 @@
 import { defineConfig } from 'vitest/config';
 import { webdriverio } from '@vitest/browser-webdriverio';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 import sqlocal from './src/vite';
 
 export default defineConfig({
-	plugins: [sqlocal()],
+	plugins: [sqlocal(), svelte({ configFile: false })],
 	test: {
 		dir: './test',
 		testTimeout: 1000,
