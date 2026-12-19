@@ -135,6 +135,38 @@ const groceries = useReactiveQuery(db, (sql) => sql`SELECT * FROM groceries`);
 </script>
 ```
 
+### Svelte
+
+Import the Svelte version of `useReactiveQuery` from `sqlocal/svelte`. It requires Svelte 5 or higher.
+
+This version of `useReactiveQuery` returns an object with `data`, `error`, and `status` as reactive properties. Access them through the returned object rather than destructuring it, since destructuring would lose reactivity.
+
+```svelte
+<script>
+import { SQLocal } from 'sqlocal';
+import { useReactiveQuery } from 'sqlocal/svelte';
+
+const db = new SQLocal({
+	databasePath: 'database.sqlite3',
+	reactive: true,
+});
+const groceries = useReactiveQuery(db, (sql) => sql`SELECT * FROM groceries`);
+</script>
+```
+
+Any Svelte state that is read inside of the query function is tracked, so the hook will automatically resubscribe when that state changes. The `SQLocal` instance can also be passed as a function that returns the instance to make it reactive in the same way.
+
+```svelte
+<script>
+let search = $state('');
+
+const groceries = useReactiveQuery(
+	db,
+	(sql) => sql`SELECT * FROM groceries WHERE name LIKE ${search + '%'}`
+);
+</script>
+```
+
 ### Angular
 
 Import the Angular version of `useReactiveQuery` from `sqlocal/angular`. It requires Angular 17 or higher.
